@@ -1,0 +1,5 @@
+I want to store the email headers in a db table rather than the memory cache, retrieveable by account id in a paged api. Same columns as the LightweightEmailHeader attributes, plus a timestamp for "completed" defaults to null
+I want the current email cache page to be renamed to Stored Emails and to display as it does currently  but with a grey colour if it has a completed date set
+I want a filter toggle on the stored email page to unread / all and if its unread then only display the rows without a complete value set
+When you click on the email in the Stored Emails view I want the email to be retrieved and the email displayed (using tteichner/mail-viewer) the viewer should have a "complete" button, that will mark the email as read in the archive folder, set the complete date for the row in the db
+leave the mailpit retrieve and storage as is

@@ -1,0 +1,58 @@
+{
+  "name": "cc-email-receiver",
+  "version": "0.1.0",
+  "description": "PoC email receiver service using Microsoft Graph API",
+  "engines": {
+    "node": "^20.0.0"
+  },
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "nest build -p tsconfig.build.json",
+    "start": "node dist/main",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "lint": "tslint -p tsconfig.json -t verbose",
+    "test": "jest --config jest.config.js",
+    "test:coverage": "jest --config jest.config.js --coverage --coverageThreshold='{\"global\":{\"lines\":75}}'",
+    "test:integration": "jest --config jest.config.integration.js",
+    "seed": "ts-node src/database/seed/seed.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.400.0",
+    "@azure/msal-node": "^2.6.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "@nestjs/common": "^10.0.0",
+    "@nestjs/config": "^3.1.1",
+    "@nestjs/core": "^10.0.0",
+    "@nestjs/platform-express": "^10.0.0",
+    "@nestjs/schedule": "^4.0.1",
+    "@nestjs/typeorm": "^10.0.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.0",
+    "lru-cache": "^10.2.0",
+    "mysql2": "^3.6.5",
+    "nodemailer": "^9.0.5",
+    "reflect-metadata": "^0.1.13",
+    "rxjs": "^7.8.1",
+    "typeorm": "^0.3.17"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.0.0",
+    "@nestjs/schematics": "^10.0.0",
+    "@nestjs/testing": "^10.0.0",
+    "@types/express": "^4.17.17",
+    "@types/jest": "^29.5.2",
+    "@types/node": "^20.3.1",
+    "@types/nodemailer": "^8.0.1",
+    "@types/supertest": "^2.0.12",
+    "jest": "^29.5.0",
+    "rimraf": "^5.0.1",
+    "source-map-support": "^0.5.21",
+    "supertest": "^6.3.3",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.2.0",
+    "tslint": "^6.1.3",
+    "typescript": "^5.1.3"
+  }
+}

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: cc-email-receiver-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: email_receiver
+      MARIADB_USER: emailreceiver
+      MARIADB_PASSWORD: emailreceiver
+    ports:
+      - '3310:3306'
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  elasticmq:
+    image: softwaremill/elasticmq-native:1.5.7
+    container_name: cc-email-receiver-sqs
+    restart: unless-stopped
+    ports:
+      - '9324:9324'   # SQS-compatible API
+      - '9325:9325'   # UI
+    volumes:
+      - ./elasticmq.conf:/opt/elasticmq.conf:ro
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: cc-email-receiver-mailpit
+    restart: unless-stopped
+    ports:
+      - '1025:1025'   # SMTP
+      - '8025:8025'   # Web UI
+
+  adminer:
+    image: adminer:4
+    container_name: cc-email-receiver-adminer
+    restart: unless-stopped
+    ports:
+      - '8090:8080'
+    depends_on:
+      - mariadb
+
+volumes:
+  mariadb_data:
